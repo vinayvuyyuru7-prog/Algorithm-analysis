@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAA Visualizer | Interactive Algorithm Learning</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar glass-panel">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1>DAA<span>Vis</span></h1>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><a href="#" data-view="sorting"><i class="icon">📊</i> Sorting</a></li>
+                <li><a href="#" data-view="pathfinding"><i class="icon">🕸️</i> Pathfinding</a></li>
+                <li><a href="#" data-view="trees"><i class="icon">🌳</i> Trees</a></li>
+            </ul>
+            <div class="author-credits">Created by Antigravity</div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2 id="current-view-title">Sorting Algorithms</h2>
+                <div class="controls glass-panel">
+                    <div id="sorting-controls" class="view-controls active-controls">
+                        <div class="control-group">
+                            <label for="algorithm-select">Algorithm</label>
+                            <select id="algorithm-select">
+                                <option value="bubble">Bubble Sort</option>
+                                <option value="selection">Selection Sort</option>
+                                <option value="insertion">Insertion Sort</option>
+                                <option value="merge">Merge Sort</option>
+                                <option value="quick">Quick Sort</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="array-size">Array Size</label>
+                            <input type="range" id="array-size" min="10" max="100" value="50">
+                        </div>
+                        <div class="control-group">
+                            <label for="speed">Animation Speed</label>
+                            <input type="range" id="speed" min="1" max="100" value="70">
+                        </div>
+                        <button id="generate-btn" class="btn secondary">Generate New Array</button>
+                        <button id="start-btn" class="btn primary">Start Sorting</button>
+                    </div>
+
+                    <div id="pathfinding-controls" class="view-controls">
+                        <div class="control-group">
+                            <label for="pf-algorithm-select">Algorithm</label>
+                            <select id="pf-algorithm-select">
+                                <option value="dijkstra">Dijkstra's</option>
+                                <option value="astar">A* Search</option>
+                                <option value="bfs">Breadth-First Search</option>
+                                <option value="dfs">Depth-First Search</option>
+                            </select>
+                        </div>
+                        <button id="pf-clear-board" class="btn secondary">Clear Board</button>
+                        <button id="pf-clear-path" class="btn secondary">Clear Path</button>
+                        <button id="pf-start-btn" class="btn primary">Find Path</button>
+                    </div>
+
+                    <div id="trees-controls" class="view-controls">
+                        <div class="control-group">
+                            <label for="tree-algorithm-select">Action</label>
+                            <select id="tree-algorithm-select">
+                                <option value="inorder">Inorder Traversal</option>
+                                <option value="preorder">Preorder Traversal</option>
+                                <option value="postorder">Postorder Traversal</option>
+                                <option value="bfs">Level Order (BFS)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="tree-node-val">Node Value</label>
+                            <input type="number" id="tree-node-val" style="width: 80px;" value="50">
+                        </div>
+                        <button id="tree-insert-btn" class="btn secondary">Insert Node</button>
+                        <button id="tree-clear-btn" class="btn secondary">Clear Tree</button>
+                        <button id="tree-start-btn" class="btn primary">Start Traversal</button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="visualization-container glass-panel">
+                <div id="sorting-canvas" class="canvas active">
+                    <!-- Array bars will be generated here -->
+                </div>
+                <div id="pathfinding-canvas" class="canvas">
+                    <!-- Pathfinding grid will be generated here -->
+                </div>
+                <div id="trees-canvas" class="canvas tree-canvas-container">
+                    <svg id="tree-svg" class="tree-svg"></svg>
+                    <div id="tree-nodes-container" class="tree-nodes"></div>
+                </div>
+            </div>
+            
+            <div class="info-panel glass-panel">
+                <div class="algorithm-info">
+                    <h3 id="info-title">Bubble Sort</h3>
+                    <p id="info-desc">A simple sorting algorithm that repeatedly steps through the list, compares adjacent elements and swaps them if they are in the wrong order.</p>
+                </div>
+                <div class="complexity-info">
+                    <div class="complexity-item">
+                        <span class="label">Time (Worst):</span>
+                        <span class="value" id="time-worst">O(n²)</span>
+                    </div>
+                    <div class="complexity-item">
+                        <span class="label">Time (Best):</span>
+                        <span class="value" id="time-best">O(n)</span>
+                    </div>
+                    <div class="complexity-item">
+                        <span class="label">Space:</span>
+                        <span class="value" id="space-complexity">O(1)</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/sorting.js"></script>
+    <script src="js/pathfinding.js"></script>
+    <script src="js/trees.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
